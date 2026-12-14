@@ -1,0 +1,19 @@
+const formAgendar = document.getElementById("form-agendar");
+const selectorServicio = document.getElementById("selector-servicio");
+const inputServicio = document.getElementById("servicio");
+const inputPrecio = document.getElementById("precio");
+const inputFecha = document.getElementById("fecha");
+
+
+if (formAgendar) {
+ // Evitar fechas pasadas en el calendario
+ const hoy = new Date().toISOString().split("T")[0];
+ if (inputFecha) inputFecha.min = hoy;
+
+
+ // Mostrar mensajes si PHP redirigió con error
+ const params = new URLSearchParams(window.location.search);
+ const alertaUrl = document.getElementById("alerta-url");
+ if (params.get("error") === "datos_invalidos" && alertaUrl) {
+   alertaUrl.innerHTML = '<p class="alerta-error">Revisa que todos los campos estén completos y el teléfono tenga 10 dígitos.</p>';
+ }
